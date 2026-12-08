@@ -59,7 +59,7 @@ export const WORKS: Work[] = [
     scene: spot('scene_11', [0.3957, 0.5879, 0.2124, 0.2824], 0.5019, 0.7291), availability: 'available' },
   { n: 12, slug: 'ancestor', title: { en: 'Ancestor', cs: 'Předek' }, medium: 'oil-canvas', size: { h: 120, w: 100 }, aspect: 0.8393,
     scene: spot('scene_12', [0.4244, 0.5746, 0.2737, 0.2167], 0.5613, 0.6829), availability: 'available' },
-  { n: 13, slug: 'bumblebee', title: { en: 'Bumblebee', cs: 'Čmelák' }, medium: 'acrylic-canvas', size: { h: 80, w: 80 }, aspect: 1.004,
+  { n: 13, slug: 'self-portrait', title: { en: 'Self-Portrait', cs: 'Autoportrét' }, medium: 'acrylic-canvas', size: { h: 80, w: 80 }, aspect: 1.004,
     scene: spot('scene_13', [0.429, 0.2422, 0.1732, 0.2578], 0.5156, 0.3711), availability: 'available' },
   { n: 14, slug: 'money', title: { en: 'Money', cs: 'Peníze' }, medium: 'oil-acrylic-canvas', size: { h: 70, w: 70 }, aspect: 1.004,
     scene: spot('scene_14', [0.352, 0.3653, 0.2963, 0.2956], 0.5001, 0.5131), availability: 'available' },
@@ -83,7 +83,7 @@ export const WORKS: Work[] = [
 /**
  * Painting texts. English: Nini's Google Doc "List of Paintings with the TEXT" (26 Nov 2026),
  * dashes replaced by commas or colons. Czech: translation, 26 Nov 2026, to be checked by Nini.
- * Works 11 (Friendship), 12 (Ancestor) and 14 (Money) have no text yet.
+ * 8 Dec 2026: texts added for 11, 12 and 14; 13 renamed from Bumblebee to Self-Portrait with a new text.
  */
 const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
   1: {
@@ -186,14 +186,28 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       'Kruhový obraz čerpaný ze života. Tantra spojuje okamžik. Odevzdejte se mu. Tantra uvolňuje zábrany.',
     ],
   },
+  11: {
+    en: ['A long journey, shadows of the past, perseverance in creating a community through goodness.'],
+    cs: ['Dlouhá cesta, stíny minulosti, vytrvalost při vytváření společenství skrze dobro.'],
+  },
+  12: {
+    en: ['Servants of the future know everything and leave with nothing. They have not attained enlightenment, and this is their challenge: to return to Earth, knowing that they know everything, and to enjoy life here on Earth.'],
+    cs: ['Služebníci budoucnosti vědí všechno a odcházejí bez ničeho. Nedosáhli osvícení a to je jejich výzva: vrátit se na Zemi s vědomím, že vědí všechno, a užívat si život tady na Zemi.'],
+  },
   13: {
+    en: ['I show everyone what is within me: bliss, goodness, love, enlightenment. Let us enjoy it and appreciate the beauty around us. The magic lies in seeing it!'],
+    cs: ['Ukazuji všem, co je ve mně: blaženost, dobro, láska, osvícení. Užívejme si to a važme si krásy kolem nás. Kouzlo je v tom ji vidět!'],
+  },
+  14: {
     en: [
-      'The bumblebee flies from flower to flower, simply and effortlessly. As it takes flight, the space around us opens up: the divine world, the forest, the spirit of the forest.',
-      'There is something vast and immense all around us.',
+      'Money: “Pay attention to me, enjoy me. I am extraordinary, and I can work miracles.”',
+      'Money does good when it is in good hands. The image shows that money has no superficiality. By looking into the painting, by examining, you will see the path towards it.',
+      'The message speaks clearly: you have it!',
     ],
     cs: [
-      'Čmelák létá z květu na květ, prostě a bez námahy. Když vzlétne, prostor kolem nás se otevře: božský svět, les, duch lesa.',
-      'Všude kolem nás je něco nesmírného a obrovského.',
+      'Peníze: „Věnujte nám pozornost, užívejte si nás. Jsme výjimečné a dokážeme zázraky.“',
+      'Peníze konají dobro, když jsou v dobrých rukou. Obraz ukazuje, že v penězích není žádná povrchnost. Když se do obrazu podíváte a budete ho zkoumat, uvidíte cestu k nim.',
+      'Poselství mluví jasně: máte to!',
     ],
   },
   15: {
