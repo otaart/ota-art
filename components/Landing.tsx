@@ -150,6 +150,7 @@ export default function Landing({ locale, desktop, phone, t }: {
                     onLoadedMetadata={(e) => { place(i); e.currentTarget.play().catch(() => {}); }}
                     onPlaying={(e) => e.currentTarget.classList.add('go')} />
                 ) : null}
+                {s.slug === 'immortality' ? <div className="tshade" aria-hidden="true" /> : null}   {/* 9 Dec, Sophia: soft shade at the top of the street photo only */}
               </>
             ) : null}
             <Link className="hit" href={`/${locale}/works/${s.slug}`} aria-label={labels.open[i]} tabIndex={i === cur ? 0 : -1} onClick={() => remember(i)} />
