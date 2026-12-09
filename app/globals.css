@@ -63,9 +63,8 @@ a{color:inherit}
 .bmenu{left:calc(var(--ox) + 72px*var(--k));top:calc(var(--oy) + 64px*var(--k));width:calc(34px*var(--k));height:calc(34px*var(--k));
   display:flex;flex-direction:column;justify-content:center;gap:calc(7px*var(--k))}
 .bmenu i{display:block;height:1px;background:currentColor;width:100%}
-/* 9 Dec, Nini: testers missed the menu button at first glance; lines twice as strong, and a soft shadow on photographs */
+/* 9 Dec, Nini: testers missed the menu button at first glance; lines twice as strong (no shadow, Nini 11) */
 .bmenu i{height:2px;border-radius:1px}
-.bar.light .bmenu{filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
 .bword{left:50%;transform:translateX(-50%);top:calc(var(--oy) + 50px*var(--k));font-family:'Cormorant Garamond',serif;font-weight:300;
   font-size:calc(48px*var(--k));line-height:1.2;letter-spacing:.01em}
 .bctl{right:calc(100vw - var(--ox) - 1368px*var(--k));top:calc(var(--oy) + 72px*var(--k));display:flex;align-items:center;gap:calc(22px*var(--k))}
@@ -550,3 +549,19 @@ a.dclose{display:block;color:inherit}
 
 a.bword,a.mword{text-decoration:none}
 .ginq{text-decoration:none}
+
+/* 9 Dec, Nini (10, 11): menu icon, the ota wordmark, language and sound on one line, on every screen.
+   Everything is centred on the menu icon's middle; the wordmark by the middle of its small letters
+   (0.72 of the font size below the top of its line box, Cormorant 300, line-height 1.2). Language text a little bolder. */
+.blang{font-weight:500}
+.bword{top:calc(var(--hy) + var(--ic) / 2 - .72 * var(--wm))}
+.bctl{top:var(--hy);height:var(--ic)}
+.bctl .blang{margin-top:4px}   /* balances the underline below the letters, so the letters sit on the line */
+#menu .mword{top:calc(var(--hy) + var(--ic) / 2 - .72 * var(--wm))}
+#menu .mctl{top:var(--hy);height:var(--ic);display:flex;align-items:center}
+#menu .mctl .blang{margin-top:4px}
+@media (max-width:760px), (orientation:portrait) and (max-width:1100px){
+  .bword,#menu .mword{top:calc(36px - .72 * 38px)}
+  .bctl,#menu .mctl{top:25px;height:22px}
+  .bctl .blang,#menu .mctl .blang{margin-top:0}
+}
