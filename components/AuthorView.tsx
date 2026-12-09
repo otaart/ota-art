@@ -54,6 +54,19 @@ export default function AuthorView({ photo, t }: {
         const q = v.querySelector<HTMLElement>('.mauth .aquote'), a = v.querySelector<HTMLElement>('.mauth .aatt');
         if (q && a) a.style.top = q.offsetTop + q.offsetHeight + 6 + 'px';   // author line close to the quote
       }
+      // 9 Dec, Sophia: on phones the first paragraph stays at the top under the name. If it would touch the light
+      // strip where Ota is visible, the photo moves down (in 8 px steps) just enough to clear it; text never shrinks.
+      img.style.top = '';
+      if (mob) {
+        const first = [v.querySelector<HTMLElement>('.mauth .aname'), v.querySelector<HTMLElement>('.mauth .abio:not(.abio2)')].filter(Boolean) as HTMLElement[];
+        const RB = first.map((e) => boxOf([e]));
+        for (let off = 0; off <= 480; off += 8) {
+          img.style.top = off + 'px';
+          const r2 = img.getBoundingClientRect();
+          const bad2 = [poly2screen(STRIP, r2, SRC_W, SRC_H), poly2screen(BRICK, r2, SRC_W, SRC_H)];
+          if (!RB.some((R) => bad2.some((P) => hitPoly(R, P)))) break;
+        }
+      }
       const ir = img.getBoundingClientRect(), iw = SRC_W, ih = SRC_H;
       const bad = [poly2screen(STRIP, ir, iw, ih), poly2screen(BRICK, ir, iw, ih)];
       const sr = stage.getBoundingClientRect(), W = document.documentElement.clientWidth;
