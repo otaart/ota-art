@@ -22,7 +22,7 @@ const en = {
   chrome: {
     openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', sound: 'Ambient sound',
     translationToCome: 'Translation to come', photoCredit: 'Photography © Salome', dark: 'Dark', light: 'Light',
-    inquire: 'Inquire', skip: 'Skip to content',
+    inquire: 'I am interested', skip: 'Skip to content',   // 9 Dec, Nini: was Inquire
   },
   landing: {
     tagline: 'The experience of Seeing', prevScene: 'Previous scene', nextScene: 'Next scene', scene: (i: number) => `Scene ${i}`,
@@ -35,7 +35,7 @@ const en = {
   detail: {
     label: 'Detailed view', close: 'Close', zoom: 'ZOOM', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
     detailOfArtwork: 'Detail of the artwork', detailOf: (t: string) => `Detail of ${t}`,
-    descriptionToCome: 'Description to come.', inquire: 'Inquire', priceOnRequest: 'Price on request',
+    descriptionToCome: 'Description to come.', inquire: 'I am interested', priceOnRequest: 'Price on request',
     toAbout: 'About the work →', toSetting: 'In its setting →', toPainting: 'Back to the painting →',
     backTo: (p: string) => `Back to: ${p}`, thePainting: 'The painting', aboutTheWork: 'About the work',
     viewFull: 'View the full painting',
@@ -64,7 +64,7 @@ const en = {
     pv1: 'For those with a particular interest in the artist’s work, a private collection of hundreds of original works can be viewed by appointment, with the possibility of meeting the artist or a representative.',
     pv2: 'Private viewings are intended for those wishing to explore the collection in greater depth, including works available for acquisition.',
     pv3: 'Please fill in the form below to enquire about a private viewing.',
-    inquire: 'Inquire →', correspondence: 'Correspondence',
+    inquire: 'I am interested →', correspondence: 'Correspondence',
     corrText: 'For any other questions or enquiries, please feel free to contact us directly by email:',
     representative: 'Nini Shengelia · Artist Representative', copyright: '© Ota Votoček · Copyright',
   },
@@ -76,7 +76,7 @@ const en = {
     dialog: 'Subscribe to exhibition updates', noted: 'Noted',
   },
   inquire: {
-    label: 'Inquire', title: 'Private viewing request', name: 'Name', email: 'Email', phone: 'Phone', location: 'Your location',
+    label: 'I am interested', title: 'Private viewing request', name: 'Name', email: 'Email', phone: 'Phone', location: 'Your location',
     whatBrings: 'What brings you to the collection?',
     reasons: [
       'I am interested in acquiring an original work', 'I am an art collector or represent a collector',

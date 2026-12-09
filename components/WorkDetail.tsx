@@ -36,6 +36,7 @@ export default function WorkDetail({ locale, w, t }: {
   const [hiRes, setHiRes] = useState(false);
   const [zPct, setZPct] = useState(100);
   const [ctlOnArt, setCtlOnArt] = useState(false);
+  const [nextOnArt, setNextOnArt] = useState(false);   // 9 Dec, Nini: "About the work" unreadable when it lies over the painting
   const [live, setLive] = useState(false);
 
   const root = useRef<HTMLDivElement>(null);
@@ -90,6 +91,11 @@ export default function WorkDetail({ locale, w, t }: {
       const a = im.getBoundingClientRect(), b = ctl.getBoundingClientRect();
       const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
       setCtlOnArt(a.width > 0 && a.left < cx && a.right > cx && a.top < cy && a.bottom > cy);
+      const nx = box.closest('#detail')?.querySelector<HTMLElement>('.dnext:not(.dprev)');
+      if (nx) {   // the label's own text box, not its wide tap area
+        const rg = document.createRange(); rg.selectNodeContents(nx); const q = rg.getBoundingClientRect();
+        setNextOnArt(a.width > 0 && q.width > 0 && q.left < a.right && q.right > a.left && q.top < a.bottom && q.bottom > a.top);
+      }
     };
     const clamp = () => {
       if (!Z.base) measure();
@@ -186,7 +192,10 @@ export default function WorkDetail({ locale, w, t }: {
     box.addEventListener('touchend', tEnd);
     const onResize = () => reset();
     addEventListener('resize', onResize);
+    const onImgLoad = () => requestAnimationFrame(over);   // 9 Dec: decide the link colour once the painting has its size
+    im.addEventListener('load', onImgLoad); if (im.complete) onImgLoad();
     return () => {
+      im.removeEventListener('load', onImgLoad);
       full.removeEventListener('wheel', onWheel);
       box.removeEventListener('pointerdown', pDown); box.removeEventListener('pointermove', pMove); box.removeEventListener('pointerup', pUp);
       box.removeEventListener('click', onClick); box.removeEventListener('dblclick', onDbl);
@@ -344,7 +353,7 @@ export default function WorkDetail({ locale, w, t }: {
 
       <div className="ddots" id="ddots" />
       <button className={`dnext dprev${prevPage ? '' : ' none'}${onPhoto ? ' onphoto' : ''}`} aria-label={prevLabel} onClick={back}>{prevPage ? '←' : ''}</button>
-      <button className={`dnext${onPhoto ? ' onphoto' : ''}`} onClick={next}>{nextLabel}</button>
+      <button className={`dnext${onPhoto || (page === 'full' && nextOnArt) ? ' onphoto' : ''}`} onClick={next}>{nextLabel}</button>
     </div>
   );
 }

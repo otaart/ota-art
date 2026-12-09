@@ -92,12 +92,10 @@ export default function SiteChrome({ locale, t }: { locale: Locale; t: Pick<Dict
     const el = langsRef.current;
     if (!el || !langOpen) return;
     const r = langOpen.getBoundingClientRect();
-    el.style.left = r.left + 'px';
-    el.style.top = r.top + r.height * 1.25 + 'px';
-    if (!matchMedia(PHONE_MQ).matches) {
-      const w = el.offsetWidth;
-      el.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
-    }
+    // 9 Dec, Nini: on phones too the list drops down under the language button, only as wide as its entries
+    el.style.top = (matchMedia(PHONE_MQ).matches ? r.bottom + 10 : r.top + r.height * 1.25) + 'px';
+    const w = el.offsetWidth;
+    el.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
   }, [langOpen]);
   useEffect(() => {
     const onDoc = (e: MouseEvent) => { if (langsRef.current && !langsRef.current.contains(e.target as Node)) closeLangs(); };
@@ -130,7 +128,9 @@ export default function SiteChrome({ locale, t }: { locale: Locale; t: Pick<Dict
   const current = LANGUAGE_MENU.find((x) => x.locale === locale)!;
   const onWhite = !menuOpen && !!DARKBAR[view];
   const menuLink = (v: View, href: string, label: string) => (
-    <Link href={href} className={view === v ? 'cur' : undefined} aria-current={view === v ? 'page' : undefined}>{label}</Link>
+    /* 9 Dec, Nini: choosing the page you are already on closes the menu and returns to that page (no route change, so close here) */
+    <Link href={href} className={view === v ? 'cur' : undefined} aria-current={view === v ? 'page' : undefined}
+      onClick={() => { setMenuOpen(false); setLangOpen(null); if (view === v) window.scrollTo(0, 0); }}>{label}</Link>
   );
 
   const audio = <audio ref={audioRef} src="/media/amb.mp3" loop preload="none" />;

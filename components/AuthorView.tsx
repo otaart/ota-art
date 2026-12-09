@@ -64,7 +64,9 @@ export default function AuthorView({ photo, t }: {
       for (const els of G) {
         if (!els.length) continue;
         let best: null | { dx: number; dy: number; c: number; Q: R; s: number } = null;
-        for (let sc = force || 1; sc >= 0.7 && !best; sc = Math.round((sc - 0.05) * 100) / 100) {
+        // 9 Dec, Nini: on phones the text never shrinks; a block that does not fit goes lower and the page grows downwards
+        const minSc = mob ? 1 : 0.7;
+        for (let sc = force || 1; sc >= minSc && !best; sc = Math.round((sc - 0.05) * 100) / 100) {
           els.forEach((e) => { e.style.transformOrigin = getComputedStyle(e).textAlign === 'right' ? 'right top' : 'left top'; e.style.transform = sc < 1 ? `scale(${sc})` : ''; });
           const Rb = boxOf(els);
           for (let dy = -240; dy <= 420; dy += 4) for (let dx = -240; dx <= 240; dx += 4) {
@@ -77,6 +79,11 @@ export default function AuthorView({ photo, t }: {
             if (placed.some((P) => hitRect(Q, P))) continue;
             best = { dx, dy, c, Q, s: sc };
           }
+        }
+        if (!best && mob) {   // below the photo and the blocks already placed, on the dark ground
+          els.forEach((e) => { e.style.transform = ''; });
+          const Rb = boxOf(els), floor = Math.max(ir.bottom, ...placed.map((P) => P.b)) + 28, dy = Math.max(0, floor - Rb.t);
+          best = { dx: 0, dy, c: 0, s: 1, Q: { ...Rb, t: Rb.t + dy, b: Rb.b + dy } };
         }
         if (!best) { els.forEach((e) => { e.style.transform = ''; }); best = { dx: 0, dy: 0, c: 0, s: 1, Q: boxOf(els) }; }
         const b = best;
@@ -97,14 +104,16 @@ export default function AuthorView({ photo, t }: {
         if (s.some((x) => x !== mn)) run(mn);
       }
     };
-    let raf = 0;
-    const go = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => run()); };
+    let raf = 0, lastW = 0;
+    const go = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { lastW = innerWidth; run(); }); };
+    // 9 Dec: phones change the window height while scrolling (address bar); only a width change re-lays the text there
+    const onSize = () => { if (lastW && innerWidth === lastW && matchMedia('(max-width:760px), (orientation:portrait) and (max-width:1100px)').matches) return; go(); };
     const img = v.querySelector<HTMLImageElement>('.bg');
     if (img?.complete) go(); else img?.addEventListener('load', go);
-    addEventListener('resize', go);
-    const ro = new ResizeObserver(go); ro.observe(v);
+    addEventListener('resize', onSize);
+    const ro = new ResizeObserver(onSize); ro.observe(v);
     document.fonts?.ready.then(go);
-    return () => { removeEventListener('resize', go); ro.disconnect(); img?.removeEventListener('load', go); cancelAnimationFrame(raf); };
+    return () => { removeEventListener('resize', onSize); ro.disconnect(); img?.removeEventListener('load', go); cancelAnimationFrame(raf); };
   }, []);
 
   return (

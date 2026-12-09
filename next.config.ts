@@ -26,6 +26,8 @@ const config: NextConfig = {
       { source: '/:locale(en|cs)/gallery', destination: '/:locale/works', permanent: true },
       // OBRAZ 13 renamed from Bumblebee, 8 Dec 2026
       { source: '/:locale(en|cs)/works/bumblebee', destination: '/:locale/works/self-portrait', permanent: true },
+      // OBRAZ 12 renamed Ancestors, 9 Dec 2026
+      { source: '/:locale(en|cs)/works/ancestor', destination: '/:locale/works/ancestors', permanent: true },
     ];
   },
 };

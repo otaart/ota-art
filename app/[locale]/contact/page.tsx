@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CopyrightYear from '@/components/CopyrightYear';
 import type { Metadata } from 'next';
 import type { Locale } from '@/lib/i18n-config';
 import { getDict } from '@/content/dictionaries';
@@ -45,7 +46,7 @@ export default async function ContactPage({ params }: P) {
               <p className="stxt">{c.pv2}</p>
               <p className="stxt">{c.pv3}</p>
               <p style={{ margin: '8px 0 0' }}><Link className="lnk" href={inq}>{c.inquire}</Link></p>
-              <p style={{ margin: 'auto 0 0' }}><Link className="stxt" style={{ fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', textDecoration: 'none' }} href={legal}>{c.copyright}</Link></p></div></div>
+              <p style={{ margin: 'auto 0 0' }}><Link className="stxt" style={{ fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', textDecoration: 'none' }} href={legal}><CopyrightYear text={c.copyright} /></Link></p></div></div>
         </div>
         <div className="m mcon">
           <div className="slab">{c.exhibitions}</div>
@@ -64,7 +65,7 @@ export default async function ContactPage({ params }: P) {
           <p className="ctext" style={{ margin: '12px 0 0' }}>{c.corrText}</p>
           <p className="ctext" style={{ margin: '10px 0 0' }}>{c.representative}</p>
           <p style={{ margin: '12px 0 0' }}><Mail /></p>
-          <p style={{ margin: '40px 0 0' }}><Link className="stxt" style={{ fontSize: 11, letterSpacing: '.18em', textTransform: 'uppercase', textDecoration: 'none' }} href={legal}>{c.copyright}</Link></p>
+          <p style={{ margin: '40px 0 0' }}><Link className="stxt" style={{ fontSize: 11, letterSpacing: '.18em', textTransform: 'uppercase', textDecoration: 'none' }} href={legal}><CopyrightYear text={c.copyright} /></Link></p>
         </div>
       </div>
     </section>
