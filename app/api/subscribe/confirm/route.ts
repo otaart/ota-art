@@ -9,16 +9,20 @@ h1{font-weight:300;font-size:64px;margin:0 0 24px}a{color:#C9A96E;letter-spacing
 export async function GET(req: Request) {
   const t = new URL(req.url).searchParams.get('t') || '';
   const p = readToken<{ e: string; l: string; x: number }>(t);
-  const cs = p?.l === 'cs';
-  const html = (ok: boolean) => new Response(PAGE(cs ? 'cs' : 'en',
-    ok ? (cs ? 'Děkujeme. Odběr je potvrzen.' : 'Thank you. Your subscription is confirmed.') : (cs ? 'Odkaz už neplatí.' : 'This link is no longer valid.'),
-    ok ? (cs ? 'Ateliér se vám ozve.' : 'You will hear from the studio.') : (cs ? 'Přihlaste se prosím znovu na stránce Kontakt.' : 'Please sign up again on the Contact page.'),
-    cs ? 'Zpět na ota.art' : 'Back to ota.art', ok ? `/${cs ? 'cs' : 'en'}` : `/${cs ? 'cs' : 'en'}/contact`),
+  const l: 'en' | 'cs' | 'de' = p?.l === 'cs' || p?.l === 'de' ? p.l : 'en';
+  const T = {
+    en: ['Thank you. Your subscription is confirmed.', 'You will hear from the studio.', 'This link is no longer valid.', 'Please sign up again on the Contact page.', 'Back to ota.art'],
+    cs: ['Děkujeme. Odběr je potvrzen.', 'Ateliér se vám ozve.', 'Odkaz už neplatí.', 'Přihlaste se prosím znovu na stránce Kontakt.', 'Zpět na ota.art'],
+    de: ['Vielen Dank. Ihr Abonnement ist bestätigt.', 'Sie hören vom Atelier.', 'Dieser Link ist nicht mehr gültig.', 'Bitte melden Sie sich auf der Kontaktseite erneut an.', 'Zurück zu ota.art'],
+  }[l];
+  const html = (ok: boolean) => new Response(PAGE(l, ok ? T[0] : T[2], ok ? T[1] : T[3], T[4], ok ? `/${l}` : `/${l}/contact`),
     { status: ok ? 200 : 400, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 
   if (!p || !p.e || Date.now() > p.x || !resend) return html(false);
   // main list plus the list for the language the visitor subscribed in (Nini 26 Nov: newsletters go out per language)
-  const ids = [process.env.RESEND_SEGMENT_ID, cs ? process.env.RESEND_SEGMENT_ID_CS : process.env.RESEND_SEGMENT_ID_EN].filter(Boolean) as string[];
+  // German (11 Dec): RESEND_SEGMENT_ID_DE once that list exists; until then German subscribers are only in Contacts
+  const seg = { en: process.env.RESEND_SEGMENT_ID_EN, cs: process.env.RESEND_SEGMENT_ID_CS, de: process.env.RESEND_SEGMENT_ID_DE }[l];
+  const ids = [process.env.RESEND_SEGMENT_ID, seg].filter(Boolean) as string[];
   const { error } = await resend.contacts.create({ email: p.e, unsubscribed: false, ...(ids.length ? { segments: ids.map((id) => ({ id })) } : {}) });
   // a contact that already exists is fine: they confirmed twice
   if (error && !/exist/i.test(error.message || '')) { console.error('subscribe confirm', esc(error.message || '')); return html(false); }

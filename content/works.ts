@@ -18,15 +18,15 @@ export interface Work {
   /** OBRAZ number, also the image file number (w01 ... w19) */
   n: number;
   slug: string;
-  title: { en: string; cs: string };
+  title: { en: string; cs: string; de: string };
   medium: Medium;
   /** height x width in cm, or diameter for round works */
   size: { h: number; w: number } | { d: number };
   framed?: { h: number; w: number; frame: 'solid-oak' };
   /** width / height of the scan */
   aspect: number;
-  note?: { en: string; cs: string };
-  description?: { en: string[]; cs: string[] };
+  note?: { en: string; cs: string; de: string };
+  description?: { en: string[]; cs: string[]; de: string[] };
   scene?: SceneSpot;
   availability: 'available' | 'reserved' | 'sold' | 'private-collection';
 }
@@ -34,48 +34,48 @@ export interface Work {
 const spot = (image: string, box: SceneSpot['box'], fx: number, fy: number): SceneSpot => ({ image, box, fx, fy });
 
 export const WORKS: Work[] = [
-  { n: 1, slug: 'immortality', title: { en: 'Immortality', cs: 'Nesmrtelnost' }, medium: 'oil-canvas', size: { h: 188, w: 80 }, aspect: 0.4208,
+  { n: 1, slug: 'immortality', title: { en: 'Immortality', cs: 'Nesmrtelnost', de: 'Unsterblichkeit' }, medium: 'oil-canvas', size: { h: 188, w: 80 }, aspect: 0.4208,
     scene: spot('scene_01', [0.3506, 0.3692, 0.2878, 0.4517], 0.4945, 0.595), availability: 'available' },
-  { n: 2, slug: 'wedding', title: { en: 'Wedding', cs: 'Svatba' }, medium: 'acrylic-canvas', size: { h: 40, w: 30 }, aspect: 0.7515,
-    note: { en: 'Part of a series of four paintings.', cs: 'Součást série čtyř obrazů.' },
+  { n: 2, slug: 'wedding', title: { en: 'Wedding', cs: 'Svatba', de: 'Hochzeit' }, medium: 'acrylic-canvas', size: { h: 40, w: 30 }, aspect: 0.7515,
+    note: { en: 'Part of a series of four paintings.', cs: 'Součást série čtyř obrazů.', de: 'Teil einer Serie von vier Gemälden.' },
     scene: spot('scene_02', [0.4576, 0.5014, 0.0948, 0.1851], 0.505, 0.594), availability: 'available' },
-  { n: 3, slug: 'van-gogh', title: { en: 'Van Gogh', cs: 'Van Gogh' }, medium: 'oil-canvas', size: { h: 40, w: 30 }, aspect: 0.7488,
+  { n: 3, slug: 'van-gogh', title: { en: 'Van Gogh', cs: 'Van Gogh', de: 'Van Gogh' }, medium: 'oil-canvas', size: { h: 40, w: 30 }, aspect: 0.7488,
     scene: spot('scene_03', [0.851, 0.29, 0.145, 0.129], 0.9235, 0.3545), availability: 'available' },
-  { n: 4, slug: 'putin', title: { en: 'Putin', cs: 'Putin' }, medium: 'oil-canvas', size: { h: 30, w: 25 }, aspect: 0.8529,
+  { n: 4, slug: 'putin', title: { en: 'Putin', cs: 'Putin', de: 'Putin' }, medium: 'oil-canvas', size: { h: 30, w: 25 }, aspect: 0.8529,
     scene: spot('scene_04', [0.6219, 0.7537, 0.1046, 0.1779], 0.6742, 0.8426), availability: 'available' },
-  { n: 5, slug: 'orgasm', title: { en: 'Orgasm', cs: 'Orgasmus' }, medium: 'oil-canvas', size: { h: 40, w: 30 }, aspect: 0.8338,
+  { n: 5, slug: 'orgasm', title: { en: 'Orgasm', cs: 'Orgasmus', de: 'Orgasmus' }, medium: 'oil-canvas', size: { h: 40, w: 30 }, aspect: 0.8338,
     scene: spot('scene_05', [0.378, 0.6459, 0.2923, 0.2321], 0.5242, 0.762), availability: 'available' },
-  { n: 6, slug: 'christ', title: { en: 'Christ', cs: 'Kristus' }, medium: 'oil-canvas', size: { h: 80, w: 188 }, aspect: 2.3697,
+  { n: 6, slug: 'christ', title: { en: 'Christ', cs: 'Kristus', de: 'Christus' }, medium: 'oil-canvas', size: { h: 80, w: 188 }, aspect: 2.3697,
     scene: spot('scene_06', [0.3054, 0.5286, 0.3887, 0.287], 0.4997, 0.6721), availability: 'available' },
-  { n: 7, slug: 'birth', title: { en: 'Birth', cs: 'Zrození' }, medium: 'oil-plywood', size: { h: 40, w: 60 }, aspect: 1.4981,
+  { n: 7, slug: 'birth', title: { en: 'Birth', cs: 'Zrození', de: 'Geburt' }, medium: 'oil-plywood', size: { h: 40, w: 60 }, aspect: 1.4981,
     scene: spot('scene_07', [0.3295, 0.4967, 0.341, 0.2233], 0.5, 0.6083), availability: 'available' },
-  { n: 8, slug: 'father', title: { en: 'Father', cs: 'Otec' }, medium: 'oil-canvas', size: { h: 100, w: 120 }, aspect: 1.1919,
+  { n: 8, slug: 'father', title: { en: 'Father', cs: 'Otec', de: 'Vater' }, medium: 'oil-canvas', size: { h: 100, w: 120 }, aspect: 1.1919,
     scene: spot('scene_08', [0.1368, 0.4649, 0.1162, 0.1728], 0.195, 0.5513), availability: 'available' },
-  { n: 9, slug: 'woman-of-my-dreams', title: { en: 'Woman of My Dreams', cs: 'Žena mých snů' }, medium: 'oil-canvas', size: { h: 130, w: 100 }, aspect: 0.772,
+  { n: 9, slug: 'woman-of-my-dreams', title: { en: 'Woman of My Dreams', cs: 'Žena mých snů', de: 'Die Frau meiner Träume' }, medium: 'oil-canvas', size: { h: 130, w: 100 }, aspect: 0.772,
     scene: spot('scene_09', [0.757, 0.452, 0.046, 0.1562], 0.78, 0.5301), availability: 'available' },
-  { n: 10, slug: 'tantra', title: { en: 'Tantra', cs: 'Tantra' }, medium: 'oil-canvas', size: { d: 72 }, aspect: 1,
+  { n: 10, slug: 'tantra', title: { en: 'Tantra', cs: 'Tantra', de: 'Tantra' }, medium: 'oil-canvas', size: { d: 72 }, aspect: 1,
     scene: spot('scene_10', [0.32, 0.4449, 0.2154, 0.3385], 0.4276, 0.6142), availability: 'available' },
-  { n: 11, slug: 'friendship', title: { en: 'Friendship', cs: 'Přátelství' }, medium: 'acrylic-canvas', size: { h: 140, w: 70 }, aspect: 0.5,
+  { n: 11, slug: 'friendship', title: { en: 'Friendship', cs: 'Přátelství', de: 'Freundschaft' }, medium: 'acrylic-canvas', size: { h: 140, w: 70 }, aspect: 0.5,
     scene: spot('scene_11', [0.3957, 0.5879, 0.2124, 0.2824], 0.5019, 0.7291), availability: 'available' },
-  { n: 12, slug: 'ancestors', title: { en: 'Ancestors', cs: 'Předkové' }, medium: 'oil-canvas', size: { h: 120, w: 100 }, aspect: 0.8393,
+  { n: 12, slug: 'ancestors', title: { en: 'Ancestors', cs: 'Předkové', de: 'Ahnen' }, medium: 'oil-canvas', size: { h: 120, w: 100 }, aspect: 0.8393,
     scene: spot('scene_12', [0.4244, 0.5746, 0.2737, 0.2167], 0.5613, 0.6829), availability: 'available' },
-  { n: 13, slug: 'self-portrait', title: { en: 'Self-Portrait', cs: 'Autoportrét' }, medium: 'acrylic-canvas', size: { h: 80, w: 80 }, aspect: 1.004,
+  { n: 13, slug: 'self-portrait', title: { en: 'Self-Portrait', cs: 'Autoportrét', de: 'Selbstporträt' }, medium: 'acrylic-canvas', size: { h: 80, w: 80 }, aspect: 1.004,
     scene: spot('scene_13', [0.429, 0.2422, 0.1732, 0.2578], 0.5156, 0.3711), availability: 'available' },
-  { n: 14, slug: 'money', title: { en: 'Money', cs: 'Peníze' }, medium: 'oil-acrylic-canvas', size: { h: 70, w: 70 }, aspect: 1.004,
+  { n: 14, slug: 'money', title: { en: 'Money', cs: 'Peníze', de: 'Geld' }, medium: 'oil-acrylic-canvas', size: { h: 70, w: 70 }, aspect: 1.004,
     scene: spot('scene_14', [0.352, 0.3653, 0.2963, 0.2956], 0.5001, 0.5131), availability: 'available' },
-  { n: 15, slug: 'the-present-moment', title: { en: 'The Present Moment', cs: 'Přítomný okamžik' }, medium: 'oil-paper', size: { h: 30, w: 40 },
+  { n: 15, slug: 'the-present-moment', title: { en: 'The Present Moment', cs: 'Přítomný okamžik', de: 'Der gegenwärtige Augenblick' }, medium: 'oil-paper', size: { h: 30, w: 40 },
     framed: { h: 37, w: 47, frame: 'solid-oak' }, aspect: 1.2866,
     scene: spot('scene_15', [0.4556, 0.6081, 0.1295, 0.1505], 0.5204, 0.6833), availability: 'available' },
-  { n: 16, slug: 'i-bumblebee', title: { en: 'I, Bumblebee', cs: 'Já, čmelák' }, medium: 'oil-paper', size: { h: 30, w: 40 },
+  { n: 16, slug: 'i-bumblebee', title: { en: 'I, Bumblebee', cs: 'Já, čmelák', de: 'Ich, die Hummel' }, medium: 'oil-paper', size: { h: 30, w: 40 },
     framed: { h: 37, w: 47, frame: 'solid-oak' }, aspect: 1.2821,
     scene: spot('scene_16', [0.6208, 0.1419, 0.1732, 0.2031], 0.7074, 0.2434), availability: 'available' },
-  { n: 17, slug: 'passion', title: { en: 'Passion', cs: 'Vášeň' }, medium: 'oil-paper', size: { h: 30, w: 40 },
+  { n: 17, slug: 'passion', title: { en: 'Passion', cs: 'Vášeň', de: 'Leidenschaft' }, medium: 'oil-paper', size: { h: 30, w: 40 },
     framed: { h: 37, w: 47, frame: 'solid-oak' }, aspect: 1.2825,
     scene: spot('scene_17', [0.6196, 0.3962, 0.1774, 0.2069], 0.7083, 0.4996), availability: 'available' },
-  { n: 18, slug: 'wolfgang-amadeus-mozart', title: { en: 'Wolfgang Amadeus Mozart', cs: 'Wolfgang Amadeus Mozart' }, medium: 'oil-paper', size: { h: 30, w: 40 },
+  { n: 18, slug: 'wolfgang-amadeus-mozart', title: { en: 'Wolfgang Amadeus Mozart', cs: 'Wolfgang Amadeus Mozart', de: 'Wolfgang Amadeus Mozart' }, medium: 'oil-paper', size: { h: 30, w: 40 },
     framed: { h: 37, w: 47, frame: 'solid-oak' }, aspect: 1.2784,
     scene: spot('scene_18', [0.3696, 0.5181, 0.2604, 0.3057], 0.4998, 0.671), availability: 'available' },
-  { n: 19, slug: 'trust', title: { en: 'Trust', cs: 'Důvěra' }, medium: 'oil-paper', size: { h: 30, w: 40 },
+  { n: 19, slug: 'trust', title: { en: 'Trust', cs: 'Důvěra', de: 'Vertrauen' }, medium: 'oil-paper', size: { h: 30, w: 40 },
     framed: { h: 37, w: 47, frame: 'solid-oak' }, aspect: 1.2715,
     scene: spot('scene_19', [0.5701, 0.4282, 0.1574, 0.1855], 0.6488, 0.5209), availability: 'available' },
 ];
@@ -84,9 +84,10 @@ export const WORKS: Work[] = [
  * Painting texts. English: Nini's Google Doc "List of Paintings with the TEXT" (26 Nov 2026),
  * dashes replaced by commas or colons. Czech: translation, 26 Nov 2026, to be checked by Nini.
  * 8 Dec 2026: texts added for 11, 12 and 14; 13 renamed from Bumblebee to Self-Portrait with a new text.
+ * 11 Dec 2026: German added (from Czech, checked by a native-speaker editor).
  * 9 Dec 2026: all texts replaced by Nini's final edited files (ota_texts_EN_edited / ota_texts_CZ_edited); 12 renamed Ancestors / Předkové.
  */
-const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
+const DESCRIPTIONS: Record<number, { en: string[]; cs: string[]; de: string[] }> = {
   1: {
     en: [
       "Immortality carries within itself the idea that everything is possible, a profound and deeply human subject, one that is rarely spoken about.",
@@ -98,6 +99,11 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       "Nastal čas, aby se každý z nás hlouběji zamyslel nad stavem nesmrtelnosti, pocítil ho v sobě a zkoumal, co by mohl znamenat.",
       "Obraz je inspirací a připomínkou toho, že je to možné.",
     ],
+    de: [
+      "Die Unsterblichkeit trägt den Gedanken in sich, dass alles möglich ist. Es ist ein tiefes und durch und durch menschliches Thema, über das nur selten gesprochen wird.",
+      "Es ist an der Zeit, dass jeder von uns tiefer über den Zustand der Unsterblichkeit nachdenkt, ihn in sich spürt und erforscht, was er bedeuten könnte.",
+      "Das Bild ist eine Inspiration und eine Erinnerung daran, dass es möglich ist.",
+    ],
   },
   2: {
     en: [
@@ -107,6 +113,10 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
     cs: [
       "Hledání sebe sama skrze harmonii ženské lásky, skrze ponoření do okolního světa a přírody.",
       "Je to skutečný ráj na zemi.",
+    ],
+    de: [
+      "Die Suche nach sich selbst durch die Harmonie weiblicher Liebe und das Eintauchen in die Welt um uns herum und in die Natur.",
+      "Es ist ein wahres Paradies auf Erden.",
     ],
   },
   3: {
@@ -119,6 +129,11 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       "Výjimečný muž, přetékající láskou k sobě samému, impulzivní, prchající přede vším, co ho omezovalo. Svou malbou vyjádřil samu svou podstatu a věřil, že mu jednoho dne přinese slávu.",
       "„Dělejte velkorysá rozhodnutí ve prospěch vyššího dobra. Nic neponechávejte náhodě. Právě v tom jsem vynikal.“",
       "Vzkaz od Vincenta van Gogha",
+    ],
+    de: [
+      "Ein außergewöhnlicher Mann, übervoll von Selbstliebe, impulsiv, auf der Flucht vor allem, was ihn einschränkte. Mit seiner Malerei brachte er sein eigentliches Wesen zum Ausdruck und glaubte, dass sie ihm eines Tages Ruhm bringen würde.",
+      "„Treffen Sie großzügige Entscheidungen zugunsten des höheren Wohls. Überlassen Sie nichts dem Zufall. Genau darin war ich hervorragend.“",
+      "Eine Botschaft von Vincent van Gogh",
     ],
   },
   4: {
@@ -136,6 +151,13 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       "Ženská ňadra, proud energie, slunce, tělo, Země: vše propojené v jednu energii světa.",
       "Stalo se to.",
     ],
+    de: [
+      "Aus dem dunklen Grün des Dschungels tauchen zwei Augen auf und schaffen eine Verbindung durch den Blick.",
+      "Die Sonne. Die Erde. Ein Mann, der auf dem Boden kniet.",
+      "Das Sonnenlicht geht durch ihn hindurch und verbindet sich mit der Erde. Ein schönes Gefühl im Körper. Es ist einfach geschehen.",
+      "Weibliche Brüste, ein Energiestrom, die Sonne, der Körper, die Erde: alles verbunden zu einer einzigen Energie der Welt.",
+      "Es ist geschehen.",
+    ],
   },
   5: {
     en: [
@@ -143,6 +165,9 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
     ],
     cs: [
       "Září. Je to uvolnění, povznesení se nade vše. Léčí všechno. Je průzračný, léčivá energie, která existuje v každém těle. Je to uvolnění za hranicemi mysli. Je to obraz klidu.",
+    ],
+    de: [
+      "Er strahlt. Es ist eine Befreiung, ein Sich-Erheben über alles. Er heilt alles. Er ist durchsichtig, eine heilende Energie, die in jedem Körper existiert. Es ist eine Befreiung jenseits der Grenzen des Verstandes. Es ist ein Bild der Ruhe.",
     ],
   },
   6: {
@@ -156,6 +181,11 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       "Musíme se naučit slyšet, vidět, vnímat svět kolem sebe, zachovat si sebeúctu a dívat se i za hranice toho, co je na první pohled zřejmé.",
       "Poznání, že je v nás, pomalu vystupuje na povrch. Probouzí se, naplňuje svět světlem a otevírá naše porozumění.",
     ],
+    de: [
+      "Er ist hier bei uns, in uns, ragt aus uns hervor, und doch sehen wir Ihn nicht und hören Ihn nicht.",
+      "Wir müssen lernen zu hören, zu sehen, die Welt um uns herum wahrzunehmen, unsere Selbstachtung zu bewahren und auch über das hinauszublicken, was auf den ersten Blick offensichtlich ist.",
+      "Die Erkenntnis, dass Er in uns ist, steigt langsam an die Oberfläche. Sie erwacht, erfüllt die Welt mit Licht und öffnet unser Verständnis.",
+    ],
   },
   7: {
     en: [
@@ -163,6 +193,9 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
     ],
     cs: [
       "První obraz. Nastal klid a všechno se začalo dít samo. Od té doby věřím v sebe. Jsem první, kdo vidí, co vzniká pod mýma rukama. Když se na obraz dívám, objevuji v něm stále víc. Bere mi dech vidět, co skrze mě vzniklo. Bílý anděl: velká výzva.",
+    ],
+    de: [
+      "Das erste Bild. Es kehrte Ruhe ein, und alles begann von selbst zu geschehen. Seitdem glaube ich an mich. Ich bin der Erste, der sieht, was unter meinen Händen entsteht. Wenn ich das Bild betrachte, entdecke ich darin immer mehr. Es raubt mir den Atem zu sehen, was durch mich entstanden ist. Der weiße Engel: eine große Herausforderung.",
     ],
   },
   8: {
@@ -178,6 +211,12 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       "Otec potřebuje uznání, ocenění a pochopení.",
       "Poselství: Umět si poradit, věřit ve vlastní schopnosti a vědět, že síla, kterou hledáme, je už dávno v nás.",
     ],
+    de: [
+      "Ein weitsichtiger, lächelnder und wunderbarer Mann, der immer wieder überrascht und sich durch seine Fähigkeiten und sein Talent auszeichnet. Er ist einzigartig, voller Freude und Entschlossenheit, mit einem Talent, das ihn seinen Zielen näherbringt.",
+      "Rot, Grundfarben und schimmernde Töne. Ein großformatiges Bild, einzigartig und bezaubernd.",
+      "Ein Vater braucht Anerkennung, Wertschätzung und Verständnis.",
+      "Botschaft: einen Weg finden zu können, an die eigenen Fähigkeiten glauben und wissen, dass die Kraft, die wir suchen, längst in uns ist.",
+    ],
   },
   9: {
     en: [
@@ -192,6 +231,12 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       "Moře je osud! Osud, který existuje v nekonečnu.",
       "Živí se sám sebou.",
     ],
+    de: [
+      "Beim Malen dieses Bildes tauchte die Intuition auf. Sie kam aus dem tiefsten Inneren: ein Tropfen, ein Wolf im Meer, und daraus wurde Schicksal. Das Meer weiß es einfach!",
+      "Das Meer ist ein geheimnisvolles Universum, in dem alles unbekannt bleibt, in dem sogar ein Gedanke ertrinken kann und die Wahrheit am Ende an die Oberfläche treibt.",
+      "Das Meer ist Schicksal! Ein Schicksal, das in der Unendlichkeit existiert.",
+      "Es nährt sich von sich selbst.",
+    ],
   },
   10: {
     en: [
@@ -202,6 +247,10 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       "Vnímat druhého člověka a být s ním plně přítomen. Skrze dotek tantra sbližuje lidi po celém světě.",
       "Kruhový obraz čerpaný ze života. Tantra spojuje okamžik. Odevzdejte se mu. Tantra uvolňuje zábrany.",
     ],
+    de: [
+      "Den anderen Menschen wahrnehmen und ganz bei ihm präsent sein. Durch Berührung bringt Tantra Menschen auf der ganzen Welt einander näher.",
+      "Ein rundes Bild, aus dem Leben geschöpft. Tantra verbindet den Augenblick. Geben Sie sich ihm hin. Tantra löst Hemmungen.",
+    ],
   },
   11: {
     en: [
@@ -209,6 +258,9 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
     ],
     cs: [
       "Dlouhá cesta, stíny minulosti, vytrvalost při vytváření společenství skrze dobro.",
+    ],
+    de: [
+      "Ein langer Weg, Schatten der Vergangenheit, Beharrlichkeit beim Schaffen einer Gemeinschaft durch das Gute.",
     ],
   },
   12: {
@@ -218,6 +270,9 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
     cs: [
       "Služebníci budoucnosti vědí všechno a odcházejí bez ničeho. Nedosáhli osvícení a to je jejich výzva: vrátit se na Zemi s vědomím, že vědí všechno, a užívat si život tady na Zemi.",
     ],
+    de: [
+      "Die Diener der Zukunft wissen alles und nehmen nichts mit. Sie haben die Erleuchtung nicht erlangt, und das ist ihre Herausforderung: auf die Erde zurückzukehren, im Bewusstsein, dass sie alles wissen, und das Leben hier auf der Erde zu genießen.",
+    ],
   },
   13: {
     en: [
@@ -225,6 +280,9 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
     ],
     cs: [
       "Ukazuji všem, co je ve mně: blaženost, dobro, láska, osvícení. Užívejme si to a važme si krásy kolem nás. Kouzlo je v tom ji vidět!",
+    ],
+    de: [
+      "Ich zeige allen, was in mir ist: Glückseligkeit, Güte, Liebe, Erleuchtung. Lasst es uns genießen und die Schönheit um uns herum schätzen. Der Zauber liegt darin, sie zu sehen!",
     ],
   },
   14: {
@@ -238,6 +296,11 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       "Peníze konají dobro, když jsou v dobrých rukou. Obraz ukazuje, že v penězích není žádná povrchnost. Když se do obrazu podíváte a budete ho zkoumat, uvidíte cestu k nim.",
       "Poselství mluví jasně: máte to!",
     ],
+    de: [
+      "Geld: „Schenken Sie mir Aufmerksamkeit, genießen Sie mich. Ich bin außergewöhnlich und kann Wunder vollbringen.“",
+      "Geld tut Gutes, wenn es in guten Händen ist. Das Bild zeigt, dass Geld nichts Oberflächliches an sich hat. Wenn Sie in das Bild hineinschauen und es erforschen, werden Sie den Weg zu ihm sehen.",
+      "Die Botschaft spricht deutlich: Sie haben es!",
+    ],
   },
   15: {
     en: [
@@ -247,6 +310,10 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
     cs: [
       "Mám před očima obraz a vnímám. Dívám se do sebe, aniž bych si to uvědomoval. Nedívám se jinam. Dívám se, hledím a on se mi začíná odhalovat. Zcela mě pohltí, se vším, co v sobě nese.",
       "Vidím v životě jednoduchost, skromnost.",
+    ],
+    de: [
+      "Ich habe ein Bild vor Augen und nehme wahr. Ich schaue in mich hinein, ohne es mir bewusst zu sein. Ich schaue nicht woanders hin. Ich schaue, ich blicke, und es beginnt sich mir zu offenbaren. Es nimmt mich ganz in sich auf, mit allem, was es in sich trägt.",
+      "Ich sehe im Leben Einfachheit, Bescheidenheit.",
     ],
   },
   16: {
@@ -258,6 +325,10 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       "Hrál jsem si s barvou a hudbou a pomalu se objevila tmavá postava. Stala se pro mě jakýmsi rozloučením, opuštěním starého života, dětství, lidí, vztahů a všeho, co patřilo minulosti.",
       "Pak se obraz proměnil. Viděl jsem se, jak stoupám vzhůru s bílými křídly. Začal jsem plakat. Byl to prostě pocit krásy a svobody.",
     ],
+    de: [
+      "Ich spielte mit Farbe und Musik, und langsam erschien eine dunkle Gestalt. Sie wurde für mich zu einer Art Abschied, zum Verlassen des alten Lebens, der Kindheit, der Menschen, der Beziehungen und all dessen, was der Vergangenheit angehörte.",
+      "Dann verwandelte sich das Bild. Ich sah mich mit weißen Flügeln emporsteigen. Ich begann zu weinen. Es war einfach ein Gefühl von Schönheit und Freiheit.",
+    ],
   },
   17: {
     en: [
@@ -268,6 +339,10 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       "Vášeň, vnitřní síla, pozvání k životu. Vnímá vás a činí vás celistvými. Vášeň má moc rozpustit negativitu. Přináší zdraví a smíření. Žít vášní znamená vnímat sebe sama nade vše!",
       "Září, vášeň je stav dobré vůle a vyživuje tělo.",
     ],
+    de: [
+      "Leidenschaft, eine innere Kraft, eine Einladung zum Leben. Sie nimmt Sie wahr und macht Sie ganz. Leidenschaft hat die Macht, Negativität aufzulösen. Sie bringt Gesundheit und Versöhnung. Aus Leidenschaft zu leben bedeutet vor allem, ganz im Einklang mit sich selbst zu sein.",
+      "Sie strahlt, Leidenschaft ist ein Zustand des guten Willens und nährt den Körper.",
+    ],
   },
   18: {
     en: [
@@ -277,6 +352,10 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
     cs: [
       "Výjimečný muž aplikátor vědomí. Usmívá se, raduje se a odevzdává se okamžiku, nechává hudbu proudit skrze sebe.",
       "Jak se do hudby noří, hranice jeho já se začínají rozpouštět. Stává se svobodným, otevřeným a spojeným se samotným prožitkem hudby.",
+    ],
+    de: [
+      "Ein außergewöhnlicher Mann, ein Applikator des Bewusstseins. Er lächelt, freut sich und gibt sich dem Augenblick hin, lässt die Musik durch sich hindurchfließen.",
+      "Während er in die Musik eintaucht, beginnen sich die Grenzen seines Ichs aufzulösen. Er wird frei, offen und verbunden mit dem Erleben der Musik selbst.",
     ],
   },
   19: {
@@ -295,6 +374,14 @@ const DESCRIPTIONS: Record<number, { en: string[]; cs: string[] }> = {
       "Obraz volá: pusťte všechno. Nedůvěřujte tomu, co vás zotročuje.",
       "Zve vás k útěku, k útěku před pověrami. Čeká na vás krása, krása!",
       "Užívejte si, že jste sami sebou, sami za sebe. Tím získáte hloubku a svobodu a tu svobodu dáte i druhým.",
+    ],
+    de: [
+      "Eine Sackgasse, eine Illusion, ein Zeichen, das nichts Gutes verheißt. Es fesselt das Herz, hält Sie zurück und erfindet Dinge.",
+      "Befreien Sie sich davon. Gewinnen Sie Ihre Freiheit, genießen Sie das Leben und quälen Sie sich nicht mit Dummheiten.",
+      "Das Bild sagt genau das Gegenteil: Vertrauen Sie nicht blind, schauen Sie nicht woanders hin. Schauen Sie in mich hinein und genießen Sie sich selbst.",
+      "Das Bild ruft: Lassen Sie alles los. Vertrauen Sie nicht dem, was Sie versklavt.",
+      "Es lädt Sie zur Flucht ein, zur Flucht vor dem Aberglauben. Die Schönheit erwartet Sie, die Schönheit!",
+      "Genießen Sie es, Sie selbst zu sein, für sich allein. So gewinnen Sie Tiefe und Freiheit und schenken diese Freiheit auch anderen.",
     ],
   },
 };

@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { LOCALES, DEFAULT_LOCALE, type Locale } from './lib/i18n-config';
 
 // Sends visitors who arrive without a language in the address (ota.art, ota.art/works)
-// to the same page under /en or /cs, chosen from the browser's preferred languages.
+// to the same page under /en, /cs or /de, chosen from the browser's preferred languages.
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (LOCALES.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) return;
@@ -24,6 +24,7 @@ function pickLocale(header: string | null): Locale {
     .sort((a, b) => b.q - a.q);
   for (const { lang } of prefs) {
     if (lang === 'cs' || lang === 'sk') return 'cs';
+    if (lang === 'de') return 'de';
     if (lang === 'en') return 'en';
   }
   return DEFAULT_LOCALE;

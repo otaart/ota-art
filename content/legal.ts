@@ -27,4 +27,16 @@ export const LEGAL: Record<Locale, LegalSection[]> = {
     { heading: 'Svolení a odstranění obsahu', text: 'Žádosti o svolení k rozmnožování jakéhokoli díla a oznámení o podezření na porušení práv zasílejte na nini@ota.art.' },
     { heading: 'Rozhodné právo', text: 'Tyto podmínky se řídí právním řádem České republiky a k řešení případných sporů jsou výlučně příslušné její soudy.' },
   ],
+  // German, 11 Dec 2026: translated by Claude from the English, not yet legally reviewed (same status as EN/CS).
+  de: [
+    { text: 'Alle Kunstwerke, Bilder, Texte und sonstigen Materialien auf dieser Website sind ausschließliches Eigentum von Ota Votoček. Alle Rechte vorbehalten.' },
+    { heading: 'Eigentum', text: 'Das Urheberrecht an jedem hier wiedergegebenen Gemälde und an jeder Fotografie dieser Gemälde liegt allein beim Künstler. Nichts auf dieser Website überträgt Eigentums-, Lizenz- oder Nutzungsrechte.' },
+    { heading: 'Erlaubte Nutzung', text: 'Sie dürfen diese Website und ihre Inhalte ausschließlich zu persönlichen, nicht kommerziellen Zwecken ansehen. Ohne vorherige schriftliche Genehmigung dürfen keine Bilder, Texte oder sonstigen Materialien kopiert, vervielfältigt, heruntergeladen, erneut veröffentlicht oder bearbeitet werden.' },
+    { heading: 'Unzulässige Nutzung', text: 'Dazu gehören die Vervielfältigung in gedruckten oder digitalen Medien, die Verwendung in Werbe- oder Promotionmaterial, der Weiterverkauf sowie die Verwendung als Trainingsdaten für maschinelles Lernen oder Systeme künstlicher Intelligenz.' },
+    { heading: 'Verkauf von Werken', text: 'Mit dem Erwerb eines Gemäldes geht nur das Eigentum am physischen Werk über. Das Urheberrecht und alle Vervielfältigungsrechte verbleiben beim Künstler, sofern sie nicht gesondert schriftlich übertragen werden.' },
+    { heading: 'Marken', text: 'Der Name Ota Votoček, die Wortmarke Ota und die Domain ota.art werden als Kennzeichen des Künstlers verwendet und dürfen nicht ohne Genehmigung genutzt werden.' },
+    { heading: 'Material Dritter', text: 'Alle Fotografien auf dieser Website stammen von Salome, © Salome. Sie dürfen ohne Genehmigung der Fotografin nicht vervielfältigt, verbreitet oder verwendet werden.' },
+    { heading: 'Genehmigungen und Löschungsanträge', text: 'Anfragen zur Genehmigung der Vervielfältigung eines Werks sowie Hinweise auf mutmaßliche Rechtsverletzungen richten Sie bitte an nini@ota.art.' },
+    { heading: 'Anwendbares Recht', text: 'Diese Bedingungen unterliegen dem Recht der Tschechischen Republik; für alle Streitigkeiten sind ausschließlich deren Gerichte zuständig.' },
+  ],
 };
