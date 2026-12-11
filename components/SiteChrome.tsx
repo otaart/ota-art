@@ -9,6 +9,9 @@ import { LANGUAGE_MENU, type Locale } from '@/lib/i18n-config';
 import { useChrome, PHONE_MQ } from './ChromeContext';
 import type { Dict } from '@/content/dictionaries';
 
+// 10 Dec, Nini (15): no sound until the right one is chosen. Set to true to bring the sound button back.
+const SOUND = false;
+
 type View = 'main' | 'works' | 'author' | 'contact' | 'inquire' | 'legal' | 'detail' | 'other';
 
 function viewOf(path: string, locale: Locale): View {
@@ -133,7 +136,7 @@ export default function SiteChrome({ locale, t }: { locale: Locale; t: Pick<Dict
       onClick={() => { setMenuOpen(false); setLangOpen(null); if (view === v) window.scrollTo(0, 0); }}>{label}</Link>
   );
 
-  const audio = <audio ref={audioRef} src="/media/amb.mp3" loop preload="none" />;
+  const audio = SOUND ? <audio ref={audioRef} src="/media/amb.mp3" loop preload="none" /> : null;
   return (
     <>
       {audio}
@@ -145,7 +148,7 @@ export default function SiteChrome({ locale, t }: { locale: Locale; t: Pick<Dict
         <div className="bctl">
           <Link className="binq ginq" href={`/${locale}/inquire`}>{t.chrome.inquire}</Link>
           <button className={`blang${langOpen ? ' open' : ''}`} aria-expanded={!!langOpen} aria-label={t.chrome.language} onClick={toggleLangs}>{current.label}</button>
-          <button className="bsnd" aria-pressed={sound} aria-label={t.chrome.sound} onClick={toggleSound}><SoundIcon /></button>
+          {SOUND ? <button className="bsnd" aria-pressed={sound} aria-label={t.chrome.sound} onClick={toggleSound}><SoundIcon /></button> : null}
         </div>
       </div>
 
@@ -173,7 +176,7 @@ export default function SiteChrome({ locale, t }: { locale: Locale; t: Pick<Dict
           <Link className="ab mword" href={`/${locale}`} onClick={() => setMenuOpen(false)}>ota</Link>
           <div className="ab mctl">
             <button className={`blang${langOpen ? ' open' : ''}`} aria-label={t.chrome.language} onClick={toggleLangs}>{current.label}</button>
-            <button className="bsnd" aria-pressed={sound} aria-label={t.chrome.sound} onClick={toggleSound}><SoundIcon size={18} /></button>
+            {SOUND ? <button className="bsnd" aria-pressed={sound} aria-label={t.chrome.sound} onClick={toggleSound}><SoundIcon size={18} /></button> : null}
           </div>
           <nav className="ab" id="mNav">
             {menuLink('main', `/${locale}`, t.nav.main)}

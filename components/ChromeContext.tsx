@@ -20,3 +20,15 @@ export const useChrome = () => useContext(Ctx);
 export const PHONE_MQ = '(max-width:760px), (orientation:portrait) and (max-width:1100px)';
 export const isPhone = () => typeof window !== 'undefined' && window.matchMedia(PHONE_MQ).matches;
 export const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* 11 Dec, Nini (12): older iPads (Safari before 14 / 13.1) lack these two; without the fallbacks the page stops working */
+/** Listen to a media query change; returns the cleanup. */
+export function onMedia(mq: MediaQueryList, fn: () => void) {
+  if (typeof mq.addEventListener === 'function') { mq.addEventListener('change', fn); return () => mq.removeEventListener('change', fn); }
+  mq.addListener(fn); return () => mq.removeListener(fn);
+}
+/** Call fn when the element changes size (window resize where ResizeObserver is missing); returns the cleanup. */
+export function onResizeOf(el: Element | null, fn: () => void) {
+  if (typeof ResizeObserver !== 'undefined') { const ro = new ResizeObserver(() => fn()); if (el) ro.observe(el); return () => ro.disconnect(); }
+  addEventListener('resize', fn); return () => removeEventListener('resize', fn);
+}

@@ -30,7 +30,7 @@ export default async function Home({ params }: P) {
   return (
     <>
       <Landing locale={locale} desktop={D} phone={M} t={{
-        tagline: d.landing.tagline, prevScene: d.landing.prevScene, nextScene: d.landing.nextScene,
+        tagline: d.landing.tagline, prevScene: d.landing.prevScene, nextScene: d.landing.nextScene, pause: d.landing.pause, play: d.landing.play,
         sceneD: D.map((_, i) => d.landing.scene(i + 1)), sceneM: M.map((_, i) => d.landing.scene(i + 1)),
         openD: D.map((s) => d.landing.open(s.title)), openM: M.map((s) => d.landing.open(s.title)),
         altD: D.map((s) => d.landing.inLandscape(s.title)), altM: M.map((s) => d.landing.inLandscape(s.title)),

@@ -110,6 +110,12 @@ a{color:inherit}
 .dots button{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
 .dots button.on{background:var(--gold);transform:scale(1.25)}
 .tag{font-size:calc(22px*var(--k));letter-spacing:.01em;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+/* 10 Dec, Nini (14): Pause / Play just right of the tagline; the tagline itself stays centred */
+.tag{display:inline-block;position:relative}
+.lpause{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:.35em;width:2em;height:2em;padding:0;
+  display:flex;align-items:center;justify-content:center;color:inherit;background:none;border:0;cursor:pointer;opacity:.85;transition:opacity .25s,color .25s}
+.lpause:hover,.lpause:focus-visible{opacity:1;color:var(--gold)}
+.lpause svg{width:.58em;height:.68em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1px 5px rgba(0,0,0,.5))}
 
 /* ---------- menu ---------- */
 #menu{position:fixed;inset:0;z-index:80;display:none;color:#fff}

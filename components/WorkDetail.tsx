@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MetaBlock } from './Caption';
-import { PHONE_MQ, reducedMotion } from './ChromeContext';
+import { PHONE_MQ, reducedMotion, onResizeOf } from './ChromeContext';
 import { placeScene } from './placeCover';
 import type { WorkView } from '@/lib/content';
 
@@ -256,9 +256,7 @@ export default function WorkDetail({ locale, w, t }: {
   useEffect(() => {
     if (page !== 'set') return;
     requestAnimationFrame(placeSet);
-    const ro = new ResizeObserver(placeSet);
-    if (setHost.current) ro.observe(setHost.current);
-    return () => ro.disconnect();
+    return onResizeOf(setHost.current, placeSet);
   }, [page, placeSet]);
 
   /* keep the page from scrolling under the view */

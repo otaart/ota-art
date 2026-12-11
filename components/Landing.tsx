@@ -2,10 +2,11 @@
 // Landing: full-screen carousel of the paintings in Salome's photos.
 // Desktop shows the horizontal photos, phones the vertical ones (Nini's frames).
 // 8 s autoplay, arrows in the bottom corners, ticks, swipe, keyboard; living photos.
+// 10 Dec, Nini (14): Pause / Play next to the tagline. Paused, the scene stays until Play, an arrow, a tick, a swipe or a key.
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useChrome, PHONE_MQ, reducedMotion } from './ChromeContext';
+import { useChrome, PHONE_MQ, reducedMotion, onMedia, onResizeOf } from './ChromeContext';
 import { placeScene, type Box } from './placeCover';
 import type { Img } from '@/lib/media';
 
@@ -17,7 +18,7 @@ const RET_KEY = 'ota-land-ret';
 
 export default function Landing({ locale, desktop, phone, t }: {
   locale: string; desktop: LandingScene[]; phone: LandingScene[];
-  t: { tagline: string; prevScene: string; nextScene: string; sceneD: string[]; sceneM: string[]; openD: string[]; openM: string[]; altD: string[]; altM: string[] };
+  t: { tagline: string; prevScene: string; nextScene: string; pause: string; play: string; sceneD: string[]; sceneM: string[]; openD: string[]; openM: string[]; altD: string[]; altM: string[] };
 }) {
   const [dev, setDev] = useState<'d' | 'm' | null>(null);
   const [cur, setCur] = useState(0);
@@ -26,6 +27,8 @@ export default function Landing({ locale, desktop, phone, t }: {
   const stage = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const timer = useRef<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [auto, setAuto] = useState(false);   // autoplay possible here (not with reduced motion, needs 2+ scenes)
   const { setMenuBg } = useChrome();
   const list = dev === 'm' ? phone : desktop;
   const n = list.length;
@@ -38,8 +41,7 @@ export default function Landing({ locale, desktop, phone, t }: {
     living.current = !reducedMotion() && location.hash !== '#still';   // #still: test address without the moving photos
     const set = () => setDev(mq.matches ? 'm' : 'd');
     set();
-    mq.addEventListener('change', set);
-    return () => mq.removeEventListener('change', set);
+    return onMedia(mq, set);
   }, []);
 
   /* back from a painting: show the scene the visitor clicked, then carry on from there */
@@ -62,8 +64,10 @@ export default function Landing({ locale, desktop, phone, t }: {
     setLoaded((s) => new Set([...s, c, (c + 1) % n, (c - 1 + n) % n]));   // each next scene is fetched just before it is shown
   }, [n]);
 
+  /* play: (re)starts the 8 s timer and ends a pause; every arrow, tick, swipe and key calls it */
   const play = useCallback(() => {
     if (timer.current) clearInterval(timer.current);
+    setPaused(false);
     if (reducedMotion() || n < 2) return;
     timer.current = window.setInterval(() => setCur((c) => {
       const nx = (c + 1) % n;
@@ -72,7 +76,13 @@ export default function Landing({ locale, desktop, phone, t }: {
     }), 8000);
   }, [n]);
 
+  const pause = useCallback(() => {
+    if (timer.current) { clearInterval(timer.current); timer.current = null; }
+    setPaused(true);
+  }, []);
+
   useEffect(() => { if (dev) play(); return () => { if (timer.current) clearInterval(timer.current); }; }, [dev, play]);
+  useEffect(() => { setAuto(!reducedMotion() && n > 1); }, [n]);
 
   /* layout: photo fills the screen, click area over the painting, video on top of the photo */
   const place = useCallback((i: number) => {
@@ -92,9 +102,7 @@ export default function Landing({ locale, desktop, phone, t }: {
   useEffect(() => { place(cur); }, [cur, place, dev]);
   useEffect(() => {
     if (!stage.current) return;
-    const ro = new ResizeObserver(() => list.forEach((_, i) => place(i)));
-    ro.observe(stage.current);
-    return () => ro.disconnect();
+    return onResizeOf(stage.current, () => list.forEach((_, i) => place(i)));
   }, [list, place]);
   useEffect(() => () => { lastBg.current = ''; setMenuBg(null); }, [setMenuBg]);
 
@@ -164,7 +172,17 @@ export default function Landing({ locale, desktop, phone, t }: {
               onClick={() => { go(i); play(); }} />
           ))}
         </div>
-        <div className="tag">{t.tagline}</div>
+        <div className="tag">
+          {t.tagline}
+          {auto ? (
+            <button className="lpause" aria-label={paused ? t.play : t.pause} aria-pressed={paused} title={paused ? t.play : t.pause}
+              onClick={() => (paused ? play() : pause())}>
+              <svg viewBox="0 0 12 14" aria-hidden="true">
+                {paused ? <path d="M2 1.5v11l9-5.5z" /> : <><path d="M3 1.5v11" /><path d="M9 1.5v11" /></>}
+              </svg>
+            </button>
+          ) : null}
+        </div>
       </div>
       <button className="narr l" aria-label={t.prevScene} onClick={() => { go(cur - 1); play(); }}>&larr;</button>
       <button className="narr r" aria-label={t.nextScene} onClick={() => { go(cur + 1); play(); }}>&rarr;</button>

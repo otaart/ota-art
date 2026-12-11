@@ -5,7 +5,7 @@
 import { WORKS, WORKS_ORDER, LANDING, LIVING, type Work } from '@/content/works';
 import { getDict } from '@/content/dictionaries';
 import type { Locale } from '@/lib/i18n-config';
-import { img, type Img } from '@/lib/media';
+import { img, type Img, wallImg } from '@/lib/media';
 
 export interface WorkView {
   n: number;
@@ -55,7 +55,7 @@ export function toView(w: Work, locale: Locale): WorkView {
     note: w.note ? w.note[locale] : null,
     description: w.description ? w.description[locale] : [],
     aspect: w.aspect, round: 'd' in w.size, heightCm, availability: w.availability,
-    images: { full: img(name), wall: img(`${name}_g`), detail: img(`${name}_x`) },
+    images: { full: img(name), wall: wallImg(name), detail: img(`${name}_x`) },
     scene: w.scene && (img(w.scene.image) || img(`${w.scene.image}_m`)) ? {
       desktop: img(w.scene.image), phone: img(`${w.scene.image}_m`),
       box: w.scene.box, fx: w.scene.fx, fy: w.scene.fy,

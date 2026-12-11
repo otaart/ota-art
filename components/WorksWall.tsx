@@ -144,7 +144,7 @@ export default function WorksWall({ locale, works, t }: {
             <figure className="hitem" data-n={w.n} key={w.slug}>
               <Link className="hpic" href={href(w)} onClick={remember} aria-label={t.openWork[i]}>
                 {w.images.wall ? (
-                  <img src={w.images.wall.src} srcSet={w.images.wall.srcSet} sizes="(max-width:760px) 92vw, 50vw"
+                  <img src={w.images.wall.src} srcSet={w.images.wall.srcSet} sizes={`(max-width:760px) 92vw, min(${Math.round(w.aspect * 64)}vh, 100vw)`}   /* 11 Dec, Nini (16): real shown width, so wide works get a sharp copy */
                     alt={w.title} data-ar={w.aspect}
                     loading={i > 1 ? 'lazy' : undefined} decoding="async" onLoad={hTrack}
                     style={w.round ? { borderRadius: '50%' } : undefined} />

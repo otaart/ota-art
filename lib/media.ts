@@ -41,3 +41,13 @@ export function img(name: string): Img | null {
 }
 
 export const media = (file: string) => `/media/${file}`;
+
+/** Works-wall image with the larger copies of the full scan added on top (same picture, 11 Dec), so a wide
+ *  work such as Christ, shown almost screen-wide, is never enlarged from the 1100 px wall copy. */
+export function wallImg(name: string): Img | null {
+  const wall = img(`${name}_g`), full = IMAGES[name];
+  if (!wall || !full) return wall || img(name);
+  const top = Math.max(...wall.srcSet.split(', ').map((x) => parseInt(x.split(' ')[1], 10)));
+  const more = full.widths.filter((w) => w > top).map((w) => `/media/${name}-${w}.webp ${w}w`);
+  return more.length ? { ...wall, srcSet: [wall.srcSet, ...more].join(', ') } : wall;
+}

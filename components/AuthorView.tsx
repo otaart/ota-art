@@ -6,6 +6,7 @@
 // stone, and only if nothing fits shrinks a little (down to 70%).
 
 import { useEffect, useRef } from 'react';
+import { onResizeOf } from './ChromeContext';
 import type { Img } from '@/lib/media';
 
 const STRIP: [number, number][] = [[1335, 285], [1395, 285], [1395, 500], [400, 1367], [40, 1367]];
@@ -124,9 +125,9 @@ export default function AuthorView({ photo, t }: {
     const img = v.querySelector<HTMLImageElement>('.bg');
     if (img?.complete) go(); else img?.addEventListener('load', go);
     addEventListener('resize', onSize);
-    const ro = new ResizeObserver(onSize); ro.observe(v);
+    const offRo = onResizeOf(v, onSize);   // 11 Dec: older iPads have no ResizeObserver
     document.fonts?.ready.then(go);
-    return () => { removeEventListener('resize', onSize); ro.disconnect(); img?.removeEventListener('load', go); cancelAnimationFrame(raf); };
+    return () => { removeEventListener('resize', onSize); offRo(); img?.removeEventListener('load', go); cancelAnimationFrame(raf); };
   }, []);
 
   return (

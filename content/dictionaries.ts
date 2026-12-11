@@ -25,7 +25,7 @@ const en = {
     inquire: 'I am interested', skip: 'Skip to content',   // 9 Dec, Nini: was Inquire
   },
   landing: {
-    tagline: 'The experience of Seeing', prevScene: 'Previous scene', nextScene: 'Next scene', scene: (i: number) => `Scene ${i}`,
+    tagline: 'The experience of Seeing', prevScene: 'Previous scene', nextScene: 'Next scene', pause: 'Pause', play: 'Play', scene: (i: number) => `Scene ${i}`,
     open: (title: string) => `Open ${title}`, inLandscape: (title: string) => `${title} in a landscape`,
   },
   works: {
@@ -121,7 +121,7 @@ const cs: Dict = {
     inquire: 'Mám zájem', skip: 'Přejít na obsah',
   },
   landing: {
-    tagline: 'Zážitek vidění', prevScene: 'Předchozí scéna', nextScene: 'Další scéna', scene: (i: number) => `Scéna ${i}`,
+    tagline: 'Zážitek vidění', prevScene: 'Předchozí scéna', nextScene: 'Další scéna', pause: 'Pozastavit', play: 'Přehrát', scene: (i: number) => `Scéna ${i}`,
     open: (title: string) => `Otevřít ${title}`, inLandscape: (title: string) => `${title} v krajině`,
   },
   works: {
@@ -216,7 +216,7 @@ const de: Dict = {
     inquire: 'Ich bin interessiert', skip: 'Zum Inhalt springen',
   },
   landing: {
-    tagline: 'Die Erfahrung des Sehens', prevScene: 'Vorherige Szene', nextScene: 'Nächste Szene', scene: (i: number) => `Szene ${i}`,
+    tagline: 'Die Erfahrung des Sehens', prevScene: 'Vorherige Szene', nextScene: 'Nächste Szene', pause: 'Pause', play: 'Abspielen', scene: (i: number) => `Szene ${i}`,
     open: (title: string) => `${title} öffnen`, inLandscape: (title: string) => `${title} in einer Landschaft`,
   },
   works: {
