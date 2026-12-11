@@ -9,10 +9,11 @@ h1{font-weight:300;font-size:64px;margin:0 0 24px}a{color:#C9A96E;letter-spacing
 export async function GET(req: Request) {
   const t = new URL(req.url).searchParams.get('t') || '';
   const p = readToken<{ e: string; l: string; x: number }>(t);
-  const l: 'en' | 'cs' | 'de' = p?.l === 'cs' || p?.l === 'de' ? p.l : 'en';
+  const l: 'en' | 'cs' | 'de' | 'it' = p?.l === 'cs' || p?.l === 'de' || p?.l === 'it' ? p.l : 'en';
   const T = {
     en: ['Thank you. Your subscription is confirmed.', 'You will hear from the studio.', 'This link is no longer valid.', 'Please sign up again on the Contact page.', 'Back to ota.art'],
     cs: ['Děkujeme. Odběr je potvrzen.', 'Ateliér se vám ozve.', 'Odkaz už neplatí.', 'Přihlaste se prosím znovu na stránce Kontakt.', 'Zpět na ota.art'],
+    it: ['Grazie. La vostra iscrizione è confermata.', 'Riceverete notizie dall’atelier.', 'Questo link non è più valido.', 'Iscrivetevi di nuovo nella pagina Contatti.', 'Torna a ota.art'],
     de: ['Vielen Dank. Ihr Abonnement ist bestätigt.', 'Sie hören vom Atelier.', 'Dieser Link ist nicht mehr gültig.', 'Bitte melden Sie sich auf der Kontaktseite erneut an.', 'Zurück zu ota.art'],
   }[l];
   const html = (ok: boolean) => new Response(PAGE(l, ok ? T[0] : T[2], ok ? T[1] : T[3], T[4], ok ? `/${l}` : `/${l}/contact`),
@@ -20,8 +21,8 @@ export async function GET(req: Request) {
 
   if (!p || !p.e || Date.now() > p.x || !resend) return html(false);
   // main list plus the list for the language the visitor subscribed in (Nini 26 Nov: newsletters go out per language)
-  // German (Sophia, 11 Dec): goes into the English list for now (free plan: 3 lists); RESEND_SEGMENT_ID_DE takes over if it is ever set
-  const seg = { en: process.env.RESEND_SEGMENT_ID_EN, cs: process.env.RESEND_SEGMENT_ID_CS, de: process.env.RESEND_SEGMENT_ID_DE || process.env.RESEND_SEGMENT_ID_EN }[l];
+  // German and Italian (Sophia, 11 Dec): go into the English list for now (free plan: 3 lists); RESEND_SEGMENT_ID_DE takes over if it is ever set
+  const seg = { en: process.env.RESEND_SEGMENT_ID_EN, cs: process.env.RESEND_SEGMENT_ID_CS, de: process.env.RESEND_SEGMENT_ID_DE || process.env.RESEND_SEGMENT_ID_EN, it: process.env.RESEND_SEGMENT_ID_IT || process.env.RESEND_SEGMENT_ID_EN }[l];
   const ids = [process.env.RESEND_SEGMENT_ID, seg].filter(Boolean) as string[];
   const { error } = await resend.contacts.create({ email: p.e, unsubscribed: false, ...(ids.length ? { segments: ids.map((id) => ({ id })) } : {}) });
   // a contact that already exists is fine: they confirmed twice

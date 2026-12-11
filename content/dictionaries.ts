@@ -288,5 +288,100 @@ const de: Dict = {
   notFound: { title: 'Diese Seite existiert nicht.', back: 'Zurück zu den Werken' },
 };
 
-const DICTS: Record<Locale, Dict> = { en, cs, de };
+// Italian, 11 Dec 2026: interface texts translated by Claude (uploaded without editor check, Sophia); painting texts in works.ts are editor-checked.
+const it: Dict = {
+  meta: {
+    siteName: 'ota.art',
+    homeTitle: 'Ota Votoček · L’esperienza del vedere',
+    homeDescription: 'Dipinti originali di Ota Votoček: opere materiche a olio e acrilico, presentate in paesaggi fotografati da Salome. Visite private su appuntamento.',
+    worksTitle: 'Opere',
+    worksDescription: 'Diciannove dipinti originali di Ota Votoček: olio e acrilico su tela, compensato e carta. Prezzi su richiesta; visite private su appuntamento.',
+    authorTitle: 'Ota Votoček, l’autore',
+    contactTitle: 'Contatti',
+    contactDescription: 'Aggiornamenti sulle mostre, visite private della collezione e corrispondenza con la rappresentante dell’artista.',
+    inquireTitle: 'Richiesta di visita privata',
+    inquireDescription: 'Richiedete una visita privata della collezione di Ota Votoček. Tutte le richieste sono trattate personalmente e con discrezione.',
+    legalTitle: 'Diritto d’autore e proprietà intellettuale',
+    workDescription: (title: string, caption: string) => `${title}, ${caption}. Dipinto originale di Ota Votoček. Prezzo su richiesta.`,
+  },
+  nav: { main: 'Home', works: 'Opere', author: 'Autore', contact: 'Contatti' },
+  chrome: {
+    openMenu: 'Apri il menu', closeMenu: 'Chiudi il menu', language: 'Lingua', sound: 'Suono d’ambiente',
+    translationToCome: 'Traduzione in arrivo', photoCredit: 'Fotografia © Salome', dark: 'Scuro', light: 'Chiaro',
+    inquire: 'Sono interessato', skip: 'Vai al contenuto',
+  },
+  landing: {
+    tagline: 'L’esperienza del vedere', prevScene: 'Scena precedente', nextScene: 'Scena successiva', scene: (i: number) => `Scena ${i}`,
+    open: (title: string) => `Apri ${title}`, inLandscape: (title: string) => `${title} in un paesaggio`,
+  },
+  works: {
+    heading: 'Opere', open: 'Apri', prev: 'Opera precedente', next: 'Opera successiva',
+    tick: (title: string, i: number, n: number) => `${title}, ${i} di ${n}`, openWork: (title: string) => `Apri ${title}`,
+  },
+  detail: {
+    label: 'Vista dettagliata', close: 'Chiudi', zoom: 'ZOOM', zoomIn: 'Ingrandisci', zoomOut: 'Riduci',
+    detailOfArtwork: 'Dettaglio dell’opera', detailOf: (t: string) => `Dettaglio di ${t}`,
+    descriptionToCome: 'Descrizione in arrivo.', inquire: 'Sono interessato', priceOnRequest: 'Prezzo su richiesta',
+    toAbout: 'Sull’opera →', toSetting: 'Nel suo ambiente →', toPainting: 'Torna al dipinto →',
+    backTo: (p: string) => `Torna a: ${p}`, thePainting: 'Il dipinto', aboutTheWork: 'Sull’opera',
+    viewFull: 'Vedi il dipinto intero',
+  },
+  caption: {
+    inches: 'pollici', framedSize: 'misure con cornice', solidOak: 'cornice in rovere massello',
+    medium: {
+      'oil-canvas': 'Olio su tela', 'acrylic-canvas': 'Acrilico su tela', 'oil-plywood': 'Olio su compensato',
+      'oil-paper': 'Olio su carta', 'oil-acrylic-canvas': 'Olio e acrilico su tela',
+    },
+    decimal: ',',
+  },
+  author: {
+    name: 'Ota Votoček', lead: 'L’autore',
+    p1: 'porta l’ispirazione alla sua forma visiva più pura. Ogni opera ha un proprio significato e una propria presenza, capace di trasformare uno spazio e di risvegliare qualcosa nella persona che la incontra.',
+    p2: 'Ota lavora in modo intuitivo, annotando ciò che gli giunge durante il processo creativo. Ogni dipinto è accompagnato da un testo che parla del suo soggetto e ne rivela il significato più profondo.',
+    quote: '«Guarda nell’arte e vedrai la bellezza dentro di te.»',
+    quoteLines: ['«Guarda', 'nell’arte e vedrai', 'la bellezza', 'dentro di te.»'],
+    attribution: 'L’autore',
+  },
+  contact: {
+    exhibitions: 'Mostre', exhibitionsTitle: 'Scoprite le opere nelle prossime mostre.',
+    exhibitionsText: 'Lasciate il vostro indirizzo e-mail per ricevere aggiornamenti sulle mostre e, di tanto in tanto, ispirazioni, idee e notizie condivise dall’autore.',
+    stripAlt: 'Dettaglio di un dipinto di Ota Votoček',
+    privateViewing: 'Visita privata', privateViewingTitle: 'Visita privata della collezione dell’artista.',
+    pv1: 'Per chi nutre un interesse particolare per l’opera dell’artista, una collezione privata di centinaia di opere originali può essere visitata su appuntamento, con la possibilità di incontrare l’artista o una sua rappresentante.',
+    pv2: 'Le visite private sono pensate per chi desidera conoscere la collezione più a fondo, comprese le opere disponibili per l’acquisizione.',
+    pv3: 'Compilate il modulo qui sotto per richiedere una visita privata.',
+    inquire: 'Sono interessato →', correspondence: 'Corrispondenza',
+    corrText: 'Per qualsiasi altra domanda o richiesta, scriveteci pure direttamente via e-mail:',
+    representative: 'Nini Shengelia · Rappresentante dell’artista', copyright: '© Ota Votoček · Diritto d’autore',
+  },
+  subscribe: {
+    email: 'Indirizzo e-mail', send: 'Invia', sendCaps: 'INVIA', invalid: 'Inserite un indirizzo e-mail valido.',
+    privacy: 'Rispettiamo la vostra privacy. Potete annullare l’iscrizione in qualsiasi momento.', thanks: 'Grazie. Riceverete notizie dall’atelier.',
+    checkInbox: 'Grazie. Confermate il vostro indirizzo tramite l’e-mail che vi abbiamo appena inviato.',
+    unavailable: 'L’iscrizione non è disponibile al momento. Scriveteci a nini@ota.art.',
+    dialog: 'Iscriviti agli aggiornamenti sulle mostre', noted: 'Registrato',
+  },
+  inquire: {
+    label: 'Sono interessato', title: 'Richiesta di visita privata', name: 'Nome', email: 'E-mail', phone: 'Telefono', location: 'La vostra località',
+    whatBrings: 'Che cosa vi porta alla collezione?',
+    reasons: [
+      'Sono interessato all’acquisto di un’opera originale', 'Sono un collezionista d’arte o rappresento un collezionista',
+      'Vorrei incontrare personalmente l’artista', 'Rappresento un’azienda, un’organizzazione o un’istituzione',
+      'Faccio parte dei media / della stampa',
+    ],
+    viewingFor: 'La visita è per:', forOptions: ['Me stesso', 'Un’azienda / un’organizzazione', 'Un collezionista privato che rappresento'],
+    other: 'Altro', specify: 'Specificate',
+    interest: 'Raccontateci brevemente il vostro interesse per la collezione. Che cosa vi spinge a vedere i dipinti di persona?',
+    when: 'Data / periodo preferito per la visita', submit: 'Richiedi una visita privata',
+    note: 'Tutte le richieste sono trattate personalmente e con discrezione.',
+    regarding: (t: string) => `Riguardo a: ${t}`,
+    sending: 'Invio in corso…', sent: 'Grazie. La vostra richiesta è arrivata all’atelier; Nini vi risponderà personalmente.',
+    error: 'Compilate i campi contrassegnati con *.', failed: 'Non è stato possibile inviare la richiesta. Scriveteci a nini@ota.art.',
+    consent: 'I vostri dati sono utilizzati solo per rispondere a questa richiesta.',
+  },
+  legal: { appendix: 'Appendice', title: 'Diritto d’autore e proprietà intellettuale' },
+  notFound: { title: 'Questa pagina non esiste.', back: 'Torna alle opere' },
+};
+
+const DICTS: Record<Locale, Dict> = { en, cs, de, it };
 export const getDict = (l: Locale): Dict => DICTS[l];

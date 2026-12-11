@@ -39,4 +39,16 @@ export const LEGAL: Record<Locale, LegalSection[]> = {
     { heading: 'Genehmigungen und Löschungsanträge', text: 'Anfragen zur Genehmigung der Vervielfältigung eines Werks sowie Hinweise auf mutmaßliche Rechtsverletzungen richten Sie bitte an nini@ota.art.' },
     { heading: 'Anwendbares Recht', text: 'Diese Bedingungen unterliegen dem Recht der Tschechischen Republik; für alle Streitigkeiten sind ausschließlich deren Gerichte zuständig.' },
   ],
+  // Italian, 11 Dec 2026: translated by Claude from the English, not yet legally reviewed (same status as EN/CS/DE).
+  it: [
+    { text: 'Tutte le opere d’arte, le immagini, i testi e gli altri materiali presenti su questo sito sono di proprietà esclusiva di Ota Votoček. Tutti i diritti riservati.' },
+    { heading: 'Proprietà', text: 'Il diritto d’autore su ogni dipinto qui riprodotto, e su ogni fotografia di tali dipinti, appartiene esclusivamente all’artista. Nulla su questo sito trasferisce alcun diritto di proprietà, licenza o utilizzo.' },
+    { heading: 'Uso consentito', text: 'Potete consultare questo sito e i suoi contenuti esclusivamente per scopi personali e non commerciali. Nessuna immagine, testo o altro materiale può essere copiato, riprodotto, scaricato, ripubblicato o adattato senza previa autorizzazione scritta.' },
+    { heading: 'Uso vietato', text: 'Ciò include la riproduzione su supporti stampati o digitali, l’uso in materiale pubblicitario o promozionale, la rivendita e l’uso come dati di addestramento per sistemi di apprendimento automatico o di intelligenza artificiale.' },
+    { heading: 'Vendita delle opere', text: 'L’acquisto di un dipinto trasferisce soltanto la proprietà dell’oggetto fisico. Il diritto d’autore e tutti i diritti di riproduzione restano all’artista, salvo cessione separata per iscritto.' },
+    { heading: 'Marchi', text: 'Il nome Ota Votoček, il marchio denominativo Ota e il dominio ota.art sono utilizzati come segni distintivi dell’artista e non possono essere usati senza autorizzazione.' },
+    { heading: 'Materiale di terzi', text: 'Tutte le fotografie presenti su questo sito sono di Salome, © Salome. Non possono essere riprodotte, distribuite o utilizzate senza l’autorizzazione della fotografa.' },
+    { heading: 'Autorizzazioni e richieste di rimozione', text: 'Le richieste di autorizzazione alla riproduzione di qualsiasi opera e le segnalazioni di presunte violazioni devono essere inviate a nini@ota.art.' },
+    { heading: 'Legge applicabile', text: 'Le presenti condizioni sono regolate dalla legge della Repubblica Ceca e qualsiasi controversia è soggetta alla giurisdizione esclusiva dei suoi tribunali.' },
+  ],
 };

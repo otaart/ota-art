@@ -37,7 +37,7 @@ button:disabled,[aria-disabled="true"]{cursor:default}
 
 #detail{touch-action:pan-y pinch-zoom}#zbox{touch-action:none}
 /* 22 Nov: Czech quote is shorter, so justified lines would gape; right-aligned like the phone layout */
-html[lang=cs] .aright .aquote,html[lang=de] .aright .aquote{text-align:right;text-align-last:right}
+html[lang=cs] .aright .aquote,html[lang=de] .aright .aquote,html[lang=it] .aright .aquote{text-align:right;text-align-last:right}
 .dinfo figure img.dgo{cursor:var(--hand)}
 /* ---- prototype main stylesheet ---- */
 :root{--ground:#fff;--text:#111;--meta:#6b6b6b;--rule:#e2e2e2;--gold:#C9A96E;--field:#fff;
