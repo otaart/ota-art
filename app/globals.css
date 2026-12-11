@@ -83,7 +83,11 @@ a{color:inherit}
   .langs .cur{display:block!important}.langs span{display:none!important}
   .langs button{display:block;text-align:center;padding:max(8px,calc(10*var(--u))) max(10px,calc(12*var(--u)))}   /* 20 Nov, Sophia: half as wide (side padding 24 to 12) */
   .langs button:not(.cur):hover{background:rgba(255,255,255,.08)}
+  /* 11 Dec, Sophia: language links get the same spacing as the buttons */
+  .langs a{display:block;text-align:center;padding:max(8px,calc(10*var(--u))) max(10px,calc(12*var(--u)))}
+  .langs a:hover{background:rgba(255,255,255,.08)}
 }}
+.langs a{color:inherit;text-decoration:none}   /* 11 Dec, Sophia: no underline under the languages in the list */
 .lfoot2{display:flex;justify-content:space-between;gap:16px;margin-top:40px;font-size:13px}.lfoot2 a{color:var(--gold);text-decoration:none}
 .langs.ink{color:var(--text);text-shadow:none}
 .langs button{letter-spacing:inherit;line-height:inherit}
