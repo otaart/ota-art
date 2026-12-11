@@ -311,7 +311,7 @@ const it: Dict = {
     inquire: 'Sono interessato', skip: 'Vai al contenuto',
   },
   landing: {
-    tagline: 'L’esperienza del vedere', prevScene: 'Scena precedente', nextScene: 'Scena successiva', scene: (i: number) => `Scena ${i}`,
+    tagline: 'L’esperienza del vedere', prevScene: 'Scena precedente', nextScene: 'Scena successiva', pause: 'Pausa', play: 'Riproduci', scene: (i: number) => `Scena ${i}`,
     open: (title: string) => `Apri ${title}`, inLandscape: (title: string) => `${title} in un paesaggio`,
   },
   works: {
