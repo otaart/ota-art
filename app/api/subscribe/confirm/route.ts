@@ -20,8 +20,8 @@ export async function GET(req: Request) {
 
   if (!p || !p.e || Date.now() > p.x || !resend) return html(false);
   // main list plus the list for the language the visitor subscribed in (Nini 26 Nov: newsletters go out per language)
-  // German (11 Dec): RESEND_SEGMENT_ID_DE once that list exists; until then German subscribers are only in Contacts
-  const seg = { en: process.env.RESEND_SEGMENT_ID_EN, cs: process.env.RESEND_SEGMENT_ID_CS, de: process.env.RESEND_SEGMENT_ID_DE }[l];
+  // German (Sophia, 11 Dec): goes into the English list for now (free plan: 3 lists); RESEND_SEGMENT_ID_DE takes over if it is ever set
+  const seg = { en: process.env.RESEND_SEGMENT_ID_EN, cs: process.env.RESEND_SEGMENT_ID_CS, de: process.env.RESEND_SEGMENT_ID_DE || process.env.RESEND_SEGMENT_ID_EN }[l];
   const ids = [process.env.RESEND_SEGMENT_ID, seg].filter(Boolean) as string[];
   const { error } = await resend.contacts.create({ email: p.e, unsubscribed: false, ...(ids.length ? { segments: ids.map((id) => ({ id })) } : {}) });
   // a contact that already exists is fine: they confirmed twice
